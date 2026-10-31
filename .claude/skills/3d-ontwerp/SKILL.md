@@ -15,7 +15,7 @@ Lees eerst `tools/tuinontwerp/LEESMIJ.md`. De tool draait via de lokale server (
 ## Stap 2 – Ondergrond omzetten (kies de beste bron)
 1. **DXF** (voorkeur, exact): in de tool "Tekening laden" → lagen controleren → Importeren. Of via adres `?dxf=/output/<map>/<bestand>.dxf&dxfauto=1` (bestand eerst in `output/<project>/` zetten).
 2. **Vector-PDF op schaal in legendakleuren**: `node lees-tekening.mjs` (zie LEESMIJ) met een aanvulling in `bronnen/<project>/`.
-3. **Ingekleurde afbeelding/PDF met maatlijnen**: schaal bepalen uit een maatlijn (px per m), vlakken en objecten in pixels opmeten en met een script omzetten naar `output/<project>/<project>.tuin.json` (voorbeeldaanpak: de Noltheniusstraat). Controleer met het totale oppervlak op de tekening. Zet de tekening als ondergrond (dekking ca. 0,45).
+3. **Ingekleurde afbeelding/PDF met maatlijnen**: schaal bepalen uit een maatlijn (px per m), vlakken en objecten in pixels opmeten en met een script omzetten naar `output/<project>/<project>.tuin.json` (eerder zo gedaan bij een Utrechtse tuin; zie output/). Controleer met het totale oppervlak op de tekening. Zet de tekening als ondergrond (dekking ca. 0,45).
 4. **Pentekening/schets zonder kleurvlakken**: niet automatisch; als ondergrond inladen en overtrekken, of de vlakken opmeten zoals bij 3.
 
 ## Stap 3 – Inrichten volgens de stukken
@@ -24,6 +24,8 @@ Lees eerst `tools/tuinontwerp/LEESMIJ.md`. De tool draait via de lokale server (
 - Bestaande bomen: eigen projectsoort met gemeten kroon, `jaren: 1` (groeit niet mee), hoogte als aanname.
 - Objecten: pergola, loungebank, tuinset, buitenkeuken (zitelement-vlak, hoogte 0,9) enz.; voorgeschreven producten via tabblad Bijlagen (productfoto in 3D) of nabouwen op maat uit het productblad.
 - Woning/bebouwing als `bebouwing` met hoogte (aanname tenzij bekend).
+- Omgeving: in de tool "adres <adres>", dan "haal gebouwen op" (PDOK/3D BAG, gratis). (0,0) ligt op het adres; schuif of draai de ondergrond tot het klopt. Kaartbeeld wordt niet opgeslagen. Google alleen bekijken (knoppen, nieuw tabblad): niets overtrekken of overnemen.
+- Plantvorm in 3D komt uit `plantbeeld.mjs`; vorm alleen per project overschrijven als de soort anders hoort (`soort_wijzigen` met `vorm`), en dan melden.
 
 ## Stap 4 – Controleren
 Testbeelden met Edge headless (zie LEESMIJ › Testen): vogelvlucht, ooghoogte, en de schetsstijl (`&kwaliteit=schets`). Let op: planten op stenen, vlakken die wegvallen, camera midden, schaal.
@@ -35,7 +37,7 @@ Testbeelden met Edge headless (zie LEESMIJ › Testen): vogelvlucht, ooghoogte, 
 - Meld kort: wat erin zit, de aannames om na te kijken, en de ontbrekende soorten.
 
 ## Aanpassingen later
-Joris vraagt een wijziging in gewone taal ("terras 1 m breder", "andere boom"): project inlezen, aanpassen (script of in de tool), testbeeld, opslaan in output + OneDrive, klantversie opnieuw maken als die al bestond.
+Joris kan wijzigingen ook zelf typen in de opdrachtbalk van de tool (vaste zinnen, met sleutel ook vrije taal). Vraagt hij het Claude in gewone taal ("terras 1 m breder", "andere boom"): project inlezen, aanpassen (script of in de tool), testbeeld, opslaan in output + OneDrive, klantversie opnieuw maken als die al bestond.
 
 ## Grenzen
 - Geen klantgegevens in `context/`, `geheugen/` of deze skill. Projectbestanden blijven in `output/`, `bronnen/` en OneDrive.

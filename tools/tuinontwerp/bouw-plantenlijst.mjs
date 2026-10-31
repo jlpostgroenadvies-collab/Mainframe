@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import ExcelJS from 'exceljs';
+import { plantbeeld } from './plantbeeld.mjs';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const BRON = process.argv[2] || path.join(process.env.OneDrive || '', 'J.L. Post Groenadvies', '09 bibliotheek', 'Plantenlijst_kenmerken.xlsx');
@@ -126,6 +127,7 @@ blad('Siergrassen & varens', 'gras', rij => {
   };
 });
 
+for (const s of Object.values(lijst)) s.beeld = plantbeeld(s); // vorm en blad voor het 3D-beeld
 fs.writeFileSync(UIT, JSON.stringify(lijst));
 console.log(`Klaar: ${Object.keys(lijst).length} soorten →`, path.relative(HIER, UIT), telling);
 console.log('Bron:', BRON);

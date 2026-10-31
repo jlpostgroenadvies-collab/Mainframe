@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Tuin- en openbare-ruimte-ontwerptool van J.L. Post Groenadvies",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
     "@napi-rs/canvas": "0.1.65",
     "d3-contour": "4.0.2",
     "exceljs": "^4.4.0",

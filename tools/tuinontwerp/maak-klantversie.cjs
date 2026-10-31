@@ -14,6 +14,7 @@ if (!projectPad || !uitPad) { console.log('Gebruik: node maak-klantversie.cjs <p
     c.getContext('2d').drawImage(img, 0, 0, 512, 512); texturen[`${n}_${s}`] = 'data:image/jpeg;base64,' + (await c.encode('jpeg', 82)).toString('base64');
   }
   const p = JSON.parse(fs.readFileSync(projectPad, 'utf8')); delete p.ondergrond;
+  if (p.kaart?.inKlant === false) delete p.kaart; // alleen de instelling gaat mee; het kaartbeeld komt live van PDOK
   const in3D = new Set(p.objecten.filter(o => o.type === 'model' || o.type === 'productfoto').map(o => o.bijlage));
   p.bijlagen = (p.bijlagen || []).filter(b => in3D.has(b.id));
   const PL = JSON.parse(fs.readFileSync(path.join(HIER, 'plantenlijst.json'), 'utf8'));
