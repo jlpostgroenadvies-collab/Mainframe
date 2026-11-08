@@ -31,6 +31,16 @@ Deze lijsten groeien in de loop van de tijd, uit informatie van Joris en uit ond
 |---|---|---|---|---|
 | | [INVULLEN] | | | |
 
+## T.B.S.-posten (verrekenbaar per uur) in kostenramingen (excl. btw)
+| Inzet | Eenheid | Prijs | Bron/peildatum |
+|---|---|---|---|
+| Uitvoerder (bijv. t.b.v. rapportage) | uur | € 85,00 | Joris, 08-11-2026 |
+| Koppel stratenmakers | uur | € 135,00 | Joris, 08-11-2026 |
+| Hovenier | uur | € 65,00 | Joris, 08-11-2026 |
+| Hydraulische graafmachine (HGM) min. 2 ton, incl. machinist | uur | € 85,00 | Joris, 08-11-2026 |
+| Vrachtwagen met knijper, incl. chauffeur | uur | € 140,00 | Joris, 08-11-2026 |
+| ETW'er | uur | € 75,00 | Joris, 08-11-2026 |
+
 ## Prijzen hovenierswerkzaamheden (excl. btw)
 | Werkzaamheid | Eenheid | Prijs | Bron/peildatum |
 |---|---|---|---|
