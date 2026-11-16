@@ -29,7 +29,8 @@ Deze lijsten groeien in de loop van de tijd, uit informatie van Joris en uit ond
 ## Eenheidsprijzen voor kostenramingen (excl. btw)
 | Code | Omschrijving | Eenheid | Prijs | Bron/peildatum |
 |---|---|---|---|---|
-| | [INVULLEN] | | | |
+| | Leveren en aanbrengen Plane picknickset (Grijssen), incl. fundering | st | € 5.000,00 | Joris, 16-11-2026 |
+| | Leveren en aanbrengen trottoirband RWS 11/22x25 | m1 | € 40,00 | Joris, 16-11-2026 |
 
 ## T.B.S.-posten (verrekenbaar per uur) in kostenramingen (excl. btw)
 | Inzet | Eenheid | Prijs | Bron/peildatum |
