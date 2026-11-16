@@ -31,6 +31,7 @@ Deze lijsten groeien in de loop van de tijd, uit informatie van Joris en uit ond
 |---|---|---|---|---|
 | | Leveren en aanbrengen Plane picknickset (Grijssen), incl. fundering | st | € 5.000,00 | Joris, 16-11-2026 |
 | | Leveren en aanbrengen trottoirband RWS 11/22x25 | m1 | € 40,00 | Joris, 16-11-2026 |
+| | KLIC-melding (oriëntatie- en graafmelding) en verwerken gegevens | post | € 120,00 | Joris, 16-11-2026 (standaard, i.p.v. databaseprijs) |
 
 ## T.B.S.-posten (verrekenbaar per uur) in kostenramingen (excl. btw)
 | Inzet | Eenheid | Prijs | Bron/peildatum |
