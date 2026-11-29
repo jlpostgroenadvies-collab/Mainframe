@@ -11,6 +11,7 @@ import { heeftSleutel, tekstBeurt, modelNaam } from './tekst-ai.mjs';
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT = path.resolve(HIER, '..', '..', 'output');
 const POORT = +process.env.TUINONTWERP_POORT || 8766;
+const BOMEN_UTRECHT = 'https://dservices-eu1.arcgis.com/SMnoOtmU2UWf0vRp/arcgis/services/bomenkaart_2026/WFSServer';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 // alleen de tool zelf mag de betaalde API gebruiken, niet een willekeurige website die je toevallig open hebt
@@ -34,6 +35,19 @@ const NETTE_FOUT = { 401: 'De API-sleutel wordt geweigerd. Controleer de sleutel
 http.createServer(async (req, res) => {
   if (req.method === 'POST' && req.url === '/log') { // meldingen uit de browser (alleen bij ?log=1), voor het testen
     let tekst = ''; req.on('data', d => tekst += d); req.on('end', () => { console.log('[browser]', tekst.slice(0, 2000)); res.end(); }); return;
+  }
+  if (req.url.startsWith('/api/bomen?')) { // bomenkaart gemeente Utrecht (open data); die dienst staat ophalen vanuit de browser niet toe, daarom via hier
+    const bbox = new URL(req.url, 'http://x').searchParams.get('bbox') || '';
+    if (!/^\d{5,6}(\.\d+)?(,\d{5,6}(\.\d+)?){3}$/.test(bbox)) return json(res, 400, { fout: 'Ongeldige bbox' });
+    try {
+      const bomen = [];
+      for (const laag of ['Park_en_Straatbomen', 'bomen_in_bosplantsoen']) {
+        const a = await fetch(`${BOMEN_UTRECHT}?service=wfs&version=2.0.0&request=GetFeature&typeNames=bomenkaart_2026:${laag}&outputFormat=GEOJSON&srsName=EPSG:28992&count=5000&bbox=${bbox},EPSG:28992`);
+        if (!a.ok) continue;
+        for (const f of (await a.json()).features || []) if (f.geometry?.coordinates) bomen.push({ xy: f.geometry.coordinates, wet: f.properties?.Wetenschap, nl: f.properties?.Nederlands, plantjaar: f.properties?.plantjaar });
+      }
+      return json(res, 200, { bron: bomen.length ? 'Bomen: gemeente Utrecht (open data)' : '', bomen });
+    } catch (e) { return json(res, 502, { fout: 'Bomenkaart niet bereikbaar: ' + e.message }); }
   }
   if (req.url === '/api/status') return json(res, 200, { sleutel: heeftSleutel(), model: modelNaam() }); // alleen of er een sleutel is, nooit de sleutel zelf
   if (req.url === '/api/tekst') {
