@@ -42,8 +42,10 @@ http.createServer(async (req, res) => {
     try {
       const bomen = [];
       for (const laag of ['Park_en_Straatbomen', 'bomen_in_bosplantsoen']) {
-        const a = await fetch(`${BOMEN_UTRECHT}?service=wfs&version=2.0.0&request=GetFeature&typeNames=bomenkaart_2026:${laag}&outputFormat=GEOJSON&srsName=EPSG:28992&count=5000&bbox=${bbox},EPSG:28992`);
-        if (!a.ok) continue;
+        const url = `${BOMEN_UTRECHT}?service=wfs&version=2.0.0&request=GetFeature&typeNames=bomenkaart_2026:${laag}&outputFormat=GEOJSON&srsName=EPSG:28992&count=5000&bbox=${bbox},EPSG:28992`;
+        let a = null;
+        for (let poging = 0; poging < 2 && !a?.ok; poging++) a = await fetch(url, { signal: AbortSignal.timeout(30000) }).catch(() => null); // dienst hapert soms: één keer opnieuw
+        if (!a?.ok) continue;
         for (const f of (await a.json()).features || []) if (f.geometry?.coordinates) bomen.push({ xy: f.geometry.coordinates, wet: f.properties?.Wetenschap, nl: f.properties?.Nederlands, plantjaar: f.properties?.plantjaar });
       }
       return json(res, 200, { bron: bomen.length ? 'Bomen: gemeente Utrecht (open data)' : '', bomen });

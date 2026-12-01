@@ -1,4 +1,4 @@
-# Rendert een model uit de tuinontwerptool met Cycles. Gebruik: blender -b -P render.py -- model.glb info.json uit.png [breedte] [samples]
+# Rendert een model uit de tuinontwerptool. Gebruik: [MOTOR=eevee] blender -b -P render.py -- model.glb info.json uit.png [breedte] [samples] [x z = 360-panorama, alleen met Cycles]
 import bpy, sys, json, math, time
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]
@@ -61,13 +61,34 @@ for mat in bpy.data.materials:
                 try: n.inputs['Subsurface Weight'].default_value = 0.08
                 except Exception: pass
 
-# render-instellingen
-sc.render.engine = 'CYCLES'; cy = sc.cycles
-cy.device = 'CPU'; cy.samples = samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
-cy.use_denoising = True
-try: cy.denoiser = 'OPENIMAGEDENOISE'
-except Exception: pass
-cy.max_bounces = 6; cy.transparent_max_bounces = 16
+# render-instellingen: MOTOR=eevee (snel, videochip) of cycles (standaard: snel ingesteld, SNEL=0 voor de oude, zware instelling)
+import os
+motor = os.environ.get('MOTOR', 'cycles').lower()
+if motor == 'eevee':
+    eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
+    sc.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in eng else 'BLENDER_EEVEE'
+    ee = sc.eevee
+    for k, v in (('taa_render_samples', samples), ('use_raytracing', True), ('use_shadows', True), ('shadow_ray_count', 2), ('shadow_step_count', 8), ('use_gtao', True), ('gtao_distance', 1.5), ('fast_gi_method', 'GLOBAL_ILLUMINATION'), ('use_fast_gi', True)):
+        try: setattr(ee, k, v)
+        except Exception as e: print('eevee', k, e)
+    try: ee.ray_tracing_options.resolution_scale = '2'
+    except Exception: pass
+    zon.data.angle = math.radians(1.2)
+else:
+    sc.render.engine = 'CYCLES'; cy = sc.cycles
+    cy.device = 'CPU'; cy.use_denoising = True
+    try: cy.denoiser = 'OPENIMAGEDENOISE'
+    except Exception: pass
+    if os.environ.get('SNEL', '1') == '1':
+        cy.samples = min(samples, 48); cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
+        cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 6
+        cy.caustics_reflective = False; cy.caustics_refractive = False
+        try: cy.use_light_tree = True
+        except Exception: pass
+    else:
+        cy.samples = samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+        cy.max_bounces = 6; cy.transparent_max_bounces = 16
+print('motor', sc.render.engine)
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
